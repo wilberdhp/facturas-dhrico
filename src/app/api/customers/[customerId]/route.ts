@@ -22,3 +22,5 @@ export async function PATCH(req: Request, { params }: { params: { customerId: st
     return ok(await updateCustomer(ctx, params.customerId, input));
   });
 }
+
+export const dynamic = "force-dynamic";

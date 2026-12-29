@@ -559,7 +559,6 @@ export async function refundSale(ctx: BusinessContext, saleId: string, rawInput:
         throw Errors.conflict(`El importe a devolver debe ser entre 0 y ${refundable.toFixed(cur.decimals)}`);
       }
     }
-    }
 
     const refund = await tx.refund.create({
       data: {

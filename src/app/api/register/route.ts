@@ -17,3 +17,5 @@ export async function POST(req: Request) {
     return ok(await registerUser(input), undefined, 201);
   });
 }
+
+export const dynamic = "force-dynamic";

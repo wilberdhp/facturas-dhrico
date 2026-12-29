@@ -20,3 +20,5 @@ export async function PUT(req: Request) {
     return ok(await updateFiscalConfig(ctx, input));
   });
 }
+
+export const dynamic = "force-dynamic";

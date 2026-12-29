@@ -1,4 +1,5 @@
 import type { PrismaTxOr } from "@/lib/prisma";
+import type { Prisma } from "@prisma/client";
 
 export interface AuditInput {
   businessId: string;
@@ -21,7 +22,7 @@ export async function audit(db: PrismaTxOr, input: AuditInput): Promise<void> {
         action: input.action,
         entityType: input.entityType,
         entityId: input.entityId ?? null,
-        metadata: input.metadata ?? undefined,
+        metadata: (input.metadata ?? undefined) as Prisma.InputJsonValue | undefined,
         ip: input.ip ?? null,
         userAgent: input.userAgent ?? null,
       },

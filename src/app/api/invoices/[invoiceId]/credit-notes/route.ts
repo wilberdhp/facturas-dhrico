@@ -15,3 +15,5 @@ export async function POST(req: Request, { params }: { params: { invoiceId: stri
     return ok(await createCreditNote(ctx, params.invoiceId, reason), undefined, 201);
   });
 }
+
+export const dynamic = "force-dynamic";

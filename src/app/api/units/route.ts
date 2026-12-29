@@ -10,3 +10,5 @@ export async function GET() {
     return ok(await listUnits());
   });
 }
+
+export const dynamic = "force-dynamic";

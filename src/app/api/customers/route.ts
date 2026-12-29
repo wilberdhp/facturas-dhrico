@@ -24,3 +24,5 @@ export async function POST(req: Request) {
     return ok(await createCustomer(ctx, input), undefined, 201);
   });
 }
+
+export const dynamic = "force-dynamic";

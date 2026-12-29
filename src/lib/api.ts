@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ZodError, type ZodSchema } from "zod";
+import { ZodError, type ZodType, type ZodTypeDef } from "zod";
 
 export class ApiError extends Error {
   constructor(
@@ -64,7 +64,7 @@ export function route(fn: () => Promise<NextResponse>): Promise<NextResponse> {
   return fn().catch((e) => fail(normalizeError(e)));
 }
 
-export async function parseBody<T>(req: Request, schema: ZodSchema<T>): Promise<T> {
+export async function parseBody<T>(req: Request, schema: ZodType<T, ZodTypeDef, unknown>): Promise<T> {
   let raw: unknown;
   try {
     raw = await req.json();
@@ -74,7 +74,7 @@ export async function parseBody<T>(req: Request, schema: ZodSchema<T>): Promise<
   return schema.parse(raw);
 }
 
-export function parseQuery<T>(url: string, schema: ZodSchema<T>): T {
+export function parseQuery<T>(url: string, schema: ZodType<T, ZodTypeDef, unknown>): T {
   const params = Object.fromEntries(new URL(url).searchParams.entries());
   return schema.parse(params);
 }

@@ -13,3 +13,5 @@ export async function GET(req: Request) {
     return ok(await getSummary(ctx, query));
   });
 }
+
+export const dynamic = "force-dynamic";

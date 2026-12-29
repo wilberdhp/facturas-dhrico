@@ -84,7 +84,7 @@ export async function createInvoiceForSale(tx: PrismaTx, args: InvoiceFromSaleAr
       discountTotal: args.discountTotal as never,
       taxTotal: args.taxTotal as never,
       total: args.total as never,
-      customerSnapshot: args.customerSnapshot,
+      customerSnapshot: args.customerSnapshot as never,
       notes: args.notes || null,
       providerKey: args.type === "FISCAL" ? fiscalConfig?.providerKey ?? null : null,
       items: {
@@ -343,7 +343,7 @@ export async function createCreditNote(ctx: BusinessContext, invoiceId: string, 
         discountTotal: inv.discountTotal,
         taxTotal: inv.taxTotal,
         total: inv.total,
-        customerSnapshot: inv.customerSnapshot,
+        customerSnapshot: inv.customerSnapshot as never,
         notes: `Nota de crédito de ${inv.series}-${inv.number}: ${reason}`,
         providerKey: fiscalConfig?.providerKey ?? null,
         items: {

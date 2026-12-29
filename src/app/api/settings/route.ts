@@ -20,3 +20,5 @@ export async function PATCH(req: Request) {
     return ok(await updateSettings(ctx, input));
   });
 }
+
+export const dynamic = "force-dynamic";

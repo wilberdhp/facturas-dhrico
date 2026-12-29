@@ -21,3 +21,5 @@ export async function GET(req: Request, { params }: { params: { invoiceId: strin
     });
   });
 }
+
+export const dynamic = "force-dynamic";

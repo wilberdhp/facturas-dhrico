@@ -14,3 +14,5 @@ export async function GET(req: Request) {
     return ok((await listFiscalSubmissions(ctx, page, pageSize)).data, { page, pageSize });
   });
 }
+
+export const dynamic = "force-dynamic";

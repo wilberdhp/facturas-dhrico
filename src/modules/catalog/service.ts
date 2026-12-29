@@ -226,13 +226,20 @@ export async function updateProduct(ctx: BusinessContext, productId: string, raw
   await assertUniqueSkuBarcode(ctx, input.sku ?? null, input.barcode ?? null, productId);
 
   const updated = await prisma.$transaction(async (tx) => {
-    let taxId: string | undefined = undefined;
+    let taxId: string | null | undefined = undefined;
     if (input.taxRate !== undefined) {
       const taxRate = input.taxRate === null || input.taxRate === "" ? null : d(input.taxRate as number | string);
       if (taxRate && taxRate.gt(0)) {
         const rateValue = round(taxRate, 2);
         const existingTax = await tx.tax.findFirst({ where: { businessId: ctx.business.id, rate: rateValue } });
-        taxId = existingTax ? existingTax.id : (await tx.tax.create({ data: { businessId: ctx.business.id, name: `Impuesto ${rateValue.toFixed(2)}%`, rate: rateValue })).id;
+        if (existingTax) {
+          taxId = existingTax.id;
+        } else {
+          const createdTax = await tx.tax.create({
+            data: { businessId: ctx.business.id, name: `Impuesto ${rateValue.toFixed(2)}%`, rate: rateValue },
+          });
+          taxId = createdTax.id;
+        }
       } else if (taxRate === null) {
         taxId = null;
       }

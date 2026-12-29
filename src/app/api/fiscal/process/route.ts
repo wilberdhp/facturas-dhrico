@@ -24,3 +24,5 @@ export async function POST(req: Request) {
     return ok(await processFiscalQueue(25));
   });
 }
+
+export const dynamic = "force-dynamic";

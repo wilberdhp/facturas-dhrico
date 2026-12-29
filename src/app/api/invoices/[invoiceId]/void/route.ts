@@ -12,3 +12,5 @@ export async function POST(req: Request, { params }: { params: { invoiceId: stri
     return ok(await voidInvoice(ctx, params.invoiceId, input));
   });
 }
+
+export const dynamic = "force-dynamic";

@@ -30,3 +30,5 @@ export async function POST(req: Request) {
     return ok(result.sale, { idempotentReplay: result.idempotentReplay }, result.idempotentReplay ? 200 : 201);
   });
 }
+
+export const dynamic = "force-dynamic";

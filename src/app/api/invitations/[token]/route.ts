@@ -22,3 +22,5 @@ export async function POST(req: Request, { params }: { params: { token: string }
     return ok(accepted);
   });
 }
+
+export const dynamic = "force-dynamic";

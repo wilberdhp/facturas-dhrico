@@ -11,3 +11,5 @@ export async function POST(_req: Request, { params }: { params: { invoiceId: str
     return ok(await submitFiscalInvoice(ctx, params.invoiceId), undefined, 202);
   });
 }
+
+export const dynamic = "force-dynamic";

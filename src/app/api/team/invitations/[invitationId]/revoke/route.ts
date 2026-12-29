@@ -11,3 +11,5 @@ export async function POST(_req: Request, { params }: { params: { invitationId: 
     return ok(await revokeInvitation(ctx, params.invitationId));
   });
 }
+
+export const dynamic = "force-dynamic";

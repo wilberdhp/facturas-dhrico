@@ -11,3 +11,5 @@ export async function GET() {
     return ok(await listMembers(ctx));
   });
 }
+
+export const dynamic = "force-dynamic";

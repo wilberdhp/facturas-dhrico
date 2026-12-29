@@ -34,3 +34,5 @@ export async function PATCH(req: Request) {
     return ok(await updateBusiness(ctx, input));
   });
 }
+
+export const dynamic = "force-dynamic";

@@ -9,6 +9,8 @@ export default auth((req) => {
 
   // Las APIs se autorizan dentro de cada handler (requieren Prisma/membresía).
   if (pathname.startsWith("/api")) return;
+  // Landing pública
+  if (pathname === "/") return;
 
   const isLogin = pathname === "/login";
   if (!isLoggedIn && !isLogin) {

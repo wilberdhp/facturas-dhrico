@@ -10,3 +10,5 @@ export async function GET() {
     return ok(await listCurrencies(ctx));
   });
 }
+
+export const dynamic = "force-dynamic";

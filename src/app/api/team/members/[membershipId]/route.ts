@@ -12,3 +12,5 @@ export async function PATCH(req: Request, { params }: { params: { membershipId: 
     return ok(await updateMember(ctx, params.membershipId, input));
   });
 }
+
+export const dynamic = "force-dynamic";

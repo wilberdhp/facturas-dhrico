@@ -14,3 +14,5 @@ export async function GET(req: Request) {
     return ok(result.data, { page: query.page, pageSize: query.pageSize, total: result.meta.total });
   });
 }
+
+export const dynamic = "force-dynamic";

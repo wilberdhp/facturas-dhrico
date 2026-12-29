@@ -21,3 +21,5 @@ export async function DELETE(_req: Request, { params }: { params: { categoryId: 
     return ok(await deleteCategory(ctx, params.categoryId));
   });
 }
+
+export const dynamic = "force-dynamic";

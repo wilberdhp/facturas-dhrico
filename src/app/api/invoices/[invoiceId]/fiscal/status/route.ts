@@ -11,3 +11,5 @@ export async function GET(_req: Request, { params }: { params: { invoiceId: stri
     return ok(await getFiscalStatus(ctx, params.invoiceId));
   });
 }
+
+export const dynamic = "force-dynamic";
