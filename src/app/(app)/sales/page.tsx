@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { apiGet, type Paged } from "@/lib/client/api-client";
+import { apiGet } from "@/lib/client/api-client";
 import { Input, Select } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Table, THead, TBody, EmptyState } from "@/components/ui/table";
@@ -39,7 +39,7 @@ export default function SalesPage() {
 
   const { data, isLoading } = useQuery({
     queryKey: ["sales", q, status, paymentStatus, days],
-    queryFn: () => apiGet<Paged<SaleRow>>(`/api/sales?${query.toString()}`),
+    queryFn: () => apiGet<SaleRow[]>(`/api/sales?${query.toString()}`),
   });
 
   return (
@@ -73,13 +73,13 @@ export default function SalesPage() {
       <Card className="p-0">
         {isLoading ? (
           <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin" /></div>
-        ) : (data?.data ?? []).length === 0 ? (
+        ) : (data ?? []).length === 0 ? (
           <EmptyState icon={<CreditCard className="h-10 w-10" />} title="Sin ventas" description="Las ventas confirmadas en el POS aparecen aquí." />
         ) : (
           <Table>
             <THead><tr><th>Número</th><th>Cliente</th><th>Vendedor</th><th>Fecha</th><th className="text-right">Total</th><th>Pago</th><th>Estado</th></tr></THead>
             <TBody>
-              {(data?.data ?? []).map((s) => (
+              {(data ?? []).map((s) => (
                 <tr key={s.id}>
                   <td><Link href={`/sales/${s.id}`} className="font-medium text-primary hover:underline">{s.number}</Link></td>
                   <td>{s.customerName ?? "Cliente general"}</td>

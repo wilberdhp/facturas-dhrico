@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { apiGet, apiPost, apiPatch, ApiClientError, type Paged } from "@/lib/client/api-client";
+import { apiGet, apiPost, apiPatch, ApiClientError } from "@/lib/client/api-client";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
@@ -26,7 +26,7 @@ export default function CustomersPage() {
 
   const customers = useQuery({
     queryKey: ["customers", q],
-    queryFn: () => apiGet<Paged<CustomerRow>>(`/api/customers?q=${encodeURIComponent(q)}&pageSize=50`),
+    queryFn: () => apiGet<CustomerRow[]>(`/api/customers?q=${encodeURIComponent(q)}&pageSize=50`),
   });
 
   const openEdit = (c: CustomerRow) => {
@@ -67,13 +67,13 @@ export default function CustomersPage() {
       <Card className="p-0">
         {customers.isLoading ? (
           <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin" /></div>
-        ) : (customers.data?.data ?? []).length === 0 ? (
+        ) : (customers.data ?? []).length === 0 ? (
           <EmptyState icon={<Users className="h-10 w-10" />} title="Sin clientes" description="Los clientes pertenecen a este negocio y mantienen su historial independiente." />
         ) : (
           <Table>
             <THead><tr><th>Cliente</th><th>Contacto</th><th>RNC/NIT</th><th>Estado</th><th className="text-right">Acciones</th></tr></THead>
             <TBody>
-              {(customers.data?.data ?? []).map((c) => (
+              {(customers.data ?? []).map((c) => (
                 <tr key={c.id}>
                   <td className="font-medium">{c.name}</td>
                   <td className="text-muted-foreground">{[c.email, c.phone].filter(Boolean).join(" · ") || "—"}</td>

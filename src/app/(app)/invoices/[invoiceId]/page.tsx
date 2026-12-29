@@ -87,7 +87,7 @@ export default function InvoiceDetailPage({ params }: { params: Promise<{ invoic
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-3">
         <Link href="/invoices" className="rounded p-1.5 hover:bg-accent"><ArrowLeft className="h-4 w-4" /></Link>
-        <h1 className="text-xl font-bold">{inv.series}-{inv.number}</h1>
+        <h1 className="text-xl font-bold">{inv.number}</h1>
         <InvoiceStatusBadge status={inv.status} />
         {inv.documentType === "CREDIT_NOTE" ? <Badge variant="destructive">Nota de crédito</Badge> : null}
         <div className="ml-auto flex flex-wrap gap-2">

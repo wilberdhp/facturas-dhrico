@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { apiGet, apiPost, ApiClientError, type Paged } from "@/lib/client/api-client";
+import { apiGet, apiPost, ApiClientError } from "@/lib/client/api-client";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
@@ -26,11 +26,11 @@ export default function InventoryPage() {
 
   const stock = useQuery({
     queryKey: ["inventory", q, lowOnly],
-    queryFn: () => apiGet<Paged<InventoryRow>>(`/api/inventory?q=${encodeURIComponent(q)}${lowOnly ? "&lowStock=true" : ""}&pageSize=100`),
+    queryFn: () => apiGet<InventoryRow[]>(`/api/inventory?q=${encodeURIComponent(q)}${lowOnly ? "&lowStock=true" : ""}&pageSize=100`),
   });
   const movements = useQuery({
     queryKey: ["inventory-movements"],
-    queryFn: () => apiGet<Paged<MovementRow>>("/api/inventory/movements?pageSize=50"),
+    queryFn: () => apiGet<MovementRow[]>("/api/inventory/movements?pageSize=50"),
     enabled: tab === "movements",
   });
 
@@ -72,9 +72,9 @@ export default function InventoryPage() {
               <Table>
                 <THead><tr><th>Producto</th><th className="text-right">Stock</th><th className="text-right">Umbral</th><th>Estado</th><th className="text-right">Ajustar</th></tr></THead>
                 <TBody>
-                  {(stock.data?.data ?? []).length === 0 ? (
+                  {(stock.data ?? []).length === 0 ? (
                     <tr><td colSpan={5} className="py-8 text-center text-muted-foreground"><Boxes className="mx-auto mb-2 h-8 w-8" />Sin inventario</td></tr>
-                  ) : (stock.data?.data ?? []).map((row) => (
+                  ) : (stock.data ?? []).map((row) => (
                     <tr key={row.productId}>
                       <td><p className="font-medium">{row.name}</p><p className="text-xs text-muted-foreground">{row.sku ?? ""}</p></td>
                       <td className="text-right font-semibold tabular-nums">{Number(row.quantity)} {row.unit}</td>
@@ -95,9 +95,9 @@ export default function InventoryPage() {
             <TBody>
               {movements.isLoading ? (
                 <tr><td colSpan={7} className="py-12 text-center"><Loader2 className="mx-auto h-6 w-6 animate-spin" /></td></tr>
-              ) : (movements.data?.data ?? []).length === 0 ? (
+              ) : (movements.data ?? []).length === 0 ? (
                 <tr><td colSpan={7} className="py-8 text-center text-muted-foreground">Sin movimientos</td></tr>
-              ) : (movements.data?.data ?? []).map((m) => (
+              ) : (movements.data ?? []).map((m) => (
                 <tr key={m.id}>
                   <td className="whitespace-nowrap text-muted-foreground">{formatDate(m.createdAt)}</td>
                   <td>{m.productName}</td>

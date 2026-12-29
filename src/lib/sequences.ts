@@ -30,7 +30,8 @@ export async function allocateSequenceNumber(
 
   const padded = String(row.seq).padStart(Math.max(1, row.padding), "0");
   const year = row.includeYear ? `${new Date().getFullYear()}-` : "";
-  return { series, number: `${row.prefix}${series}-${year}${padded}` };
+  const prefix = row.prefix ? `${row.prefix}-` : "";
+  return { series, number: `${prefix}${year}${padded}` };
 }
 
 /** Crea las secuencias base de un negocio (idempotente con skipDuplicates). */

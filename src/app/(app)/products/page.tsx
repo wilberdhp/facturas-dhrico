@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { apiGet, apiPost, apiPatch, apiDelete, ApiClientError, type Paged } from "@/lib/client/api-client";
+import { apiGet, apiPost, apiPatch, apiDelete, ApiClientError } from "@/lib/client/api-client";
 import { Button } from "@/components/ui/button";
 import { Input, Label, Select, Textarea } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
@@ -36,7 +36,7 @@ export default function ProductsPage() {
 
   const products = useQuery({
     queryKey: ["products", q, status],
-    queryFn: () => apiGet<Paged<ProductRow>>(`/api/products?q=${encodeURIComponent(q)}&status=${status}&pageSize=50`),
+    queryFn: () => apiGet<ProductRow[]>(`/api/products?q=${encodeURIComponent(q)}&status=${status}&pageSize=50`),
   });
   const units = useQuery({ queryKey: ["units"], queryFn: () => apiGet<Array<{ id: string; key: string; name: string; symbol: string }>>("/api/units"), staleTime: Infinity });
   const categories = useQuery({ queryKey: ["categories"], queryFn: () => apiGet<CategoryRow[]>("/api/categories") });
@@ -132,13 +132,13 @@ export default function ProductsPage() {
       <Card className="p-0">
         {products.isLoading ? (
           <div className="flex justify-center py-12"><Loader2 className="h-6 w-6 animate-spin" /></div>
-        ) : (products.data?.data ?? []).length === 0 ? (
+        ) : (products.data ?? []).length === 0 ? (
           <EmptyState icon={<Package className="h-10 w-10" />} title="Sin productos" description="Crea tu primer producto para venderlo en el POS." action={<Button size="sm" onClick={openCreate}><Plus className="h-4 w-4" /> Nuevo producto</Button>} />
         ) : (
           <Table>
             <THead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th className="text-right">Stock</th><th>Estado</th><th className="text-right">Acciones</th></tr></THead>
             <TBody>
-              {(products.data?.data ?? []).map((p) => (
+              {(products.data ?? []).map((p) => (
                 <tr key={p.id}>
                   <td>
                     <p className="font-medium">{p.name}</p>

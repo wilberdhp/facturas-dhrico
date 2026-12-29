@@ -43,11 +43,11 @@ export default function PosPage() {
 
   const products = useQuery({
     queryKey: ["pos-products", q],
-    queryFn: () => apiGet<{ data: ProductRow[] }>(`/api/products?pageSize=60${q ? `&q=${encodeURIComponent(q)}` : ""}`),
+    queryFn: () => apiGet<ProductRow[]>(`/api/products?pageSize=60${q ? `&q=${encodeURIComponent(q)}` : ""}`),
     placeholderData: (prev) => prev,
   });
   const currencies = useQuery({ queryKey: ["currencies"], queryFn: () => apiGet<{ enabled: CurrencyRow[] }>("/api/currencies") });
-  const customers = useQuery({ queryKey: ["pos-customers"], queryFn: () => apiGet<{ data: CustomerRow[] }>("/api/customers?pageSize=100"), staleTime: 60_000 });
+  const customers = useQuery({ queryKey: ["pos-customers"], queryFn: () => apiGet<CustomerRow[]>("/api/customers?pageSize=100"), staleTime: 60_000 });
 
   const enabledCurrencies = currencies.data?.enabled ?? [];
   const activeCurrency = enabledCurrencies.find((c) => c.code === cart.currencyId) ?? enabledCurrencies.find((c) => c.isPrimary) ?? { code: "USD", symbol: "$", decimals: 2 };
@@ -62,7 +62,7 @@ export default function PosPage() {
     if (e.key !== "Enter") return;
     const term = q.trim();
     if (!term) return;
-    const list = products.data?.data ?? [];
+    const list = products.data ?? [];
     const exact = list.find((p) => p.barcode === term || p.sku?.toLowerCase() === term.toLowerCase()) ?? list[0];
     if (exact) {
       cart.addProduct(exact);
@@ -149,10 +149,10 @@ export default function PosPage() {
         <div className="grid flex-1 grid-cols-2 content-start gap-2 overflow-y-auto thin-scroll sm:grid-cols-3 xl:grid-cols-4">
           {products.isLoading ? (
             <div className="col-span-full flex justify-center py-10"><Loader2 className="h-6 w-6 animate-spin text-muted-foreground" /></div>
-          ) : (products.data?.data ?? []).length === 0 ? (
+          ) : (products.data ?? []).length === 0 ? (
             <p className="col-span-full py-10 text-center text-sm text-muted-foreground">Sin productos. Agrega productos en el catálogo.</p>
           ) : (
-            (products.data?.data ?? []).map((p) => (
+            (products.data ?? []).map((p) => (
               <button
                 key={p.id}
                 onClick={() => cart.addProduct(p)}
@@ -189,7 +189,7 @@ export default function PosPage() {
             <Label className="text-xs">Cliente</Label>
             <Select value={cart.customerId ?? ""} onChange={(e) => cart.setCustomerId(e.target.value || null)}>
               <option value="">Cliente general</option>
-              {(customers.data?.data ?? []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+              {(customers.data ?? []).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
             </Select>
           </div>
           <div className="space-y-1">
